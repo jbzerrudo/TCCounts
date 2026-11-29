@@ -343,5 +343,55 @@ for end in (2005, 2010, 2015, 2020, 2023):
     exact(f"PAR, any of 3, TS, 1951-{end}: verdict", e("PAR", "any of 3, TS", end).verdict_from_1951,
           "-" if end == 2023 else "0")
 
+print("\n--- Analysis 6: where the ungraded entries come from (version 4.1) ---")
+US = rd("ungraded_sources.csv")
+CC = rd("class_counts.csv")
+for dom, n_all, n_pre in (("WNP basin", 43, 41), ("PAR", 42, 37)):
+    u = US[US.domain == dom]
+    exact(f"{dom}: ungraded main-track storms, 1951-2023", len(u), n_all)
+    exact(f"{dom}: ungraded storms, same as class_counts.csv",
+          len(u), int(CC[(CC.domain == dom) & CC.SEASON.between(1951, 2023)].no_intensity.sum()))
+    exact(f"{dom}: ungraded storms before 1971", int((u.SEASON < 1971).sum()), n_pre)
+ub = US[US.domain == "WNP basin"]
+exact("WNP basin: ungraded storms carried only by legacy collections",
+      int((ub.source == "legacy collections only").sum()), 27)
+exact("WNP basin: ungraded storms with a JTWC track without wind", int((ub.source == "JTWC track without wind").sum()), 15)
+up = US[US.domain == "PAR"]
+exact("PAR: ungraded storms carrying only CMA category 0", int(((up.source == "CMA track without wind") &
+                                                                (pd.to_numeric(up.CMA_CAT, errors="coerce") == 0)).sum()), 29)
+
+JW = rd("jtwc_without_wind.csv").set_index("SEASON")
+exact("WNP basin: storms with a JTWC track but no JTWC wind, 1951-1970",
+      int(JW.loc[1951:1970, "jtwc_track_without_wind"].sum()), 58)
+exact("WNP basin: the same, labelled as tropical depressions", int(JW.loc[1951:1970, "of_which_labelled_TD"].sum()), 42)
+exact("WNP basin: storms with a JTWC track but no JTWC wind after 1970",
+      int(JW.loc[1971:2023, "jtwc_track_without_wind"].sum()), 0)
+exact("WNP basin: storms graded by JTWC but never a tropical storm in its record, before 1971",
+      int(JW.loc[:1970, "jtwc_graded_below_ts"].sum()), 0)
+
+print("\n--- Analysis 6: JTWC depression tracks counted as graded ---")
+GA = rd("grid_jtwc_status.csv")
+key = ["domain", "rule", "requirement", "threshold", "start"]
+g0 = G[G.requirement.isin(REQUIREMENTS)].sort_values(key).reset_index(drop=True)
+g1 = GA.sort_values(key).reset_index(drop=True)
+exact("specifications compared", int((g0[key].values == g1[key].values).all(axis=1).sum()), 7200)
+diff = g1[g0.verdict.values != g1.verdict.values]
+exact("verdicts that change", len(diff), 1)
+exact("the verdict that changes: PAR, JTWC, all systems, main track, from 1951, increase removed",
+      [tuple(r) for r in diff[key + ["verdict"]].values], [("PAR", "main track", "JTWC", "all", 1951, "0")])
+within("largest slope change at tropical-storm strength",
+       np.abs(g0[g0.threshold == "TS"].slope.values - g1[g1.threshold == "TS"].slope.values).max(), 0, 1e-12)
+for dom, want in (("WNP basin", "30"), ("PAR", "27")):
+    g = GA[(GA.domain == dom) & (GA.threshold == "all")]
+    ok(f"{dom}, all systems: % of slope variance explained by the requirement", eta2(g, "requirement"), want)
+DA = rd("decomposition_jtwc_status.csv")
+for dom, want in (("WNP basin", "68"), ("PAR", "64")):
+    d = DA[DA.domain == dom].set_index("cls")
+    b = P[(P.domain == dom) & (P.start == 1951)].set_index("cls")
+    weak = ["depression_only", "below_depression", "no_intensity"]
+    ok(f"{dom}: % of the 1951-2023 decline below tropical-storm strength or ungraded", d.loc[weak, "share_of_total_pct"].sum(), want)
+    within(f"{dom}: the same, change from the decomposition of decompose.py",
+           abs(d.loc[weak, "share_of_total_pct"].sum() - b.loc[weak, "share_of_total_pct"].sum()), 0, 1e-9)
+
 print("\n%d checks run, %d failed." % (N[0], FAIL[0]))
 sys.exit(1 if FAIL[0] else 0)

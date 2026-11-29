@@ -64,11 +64,12 @@ check fails. A clean run is **199 checks, 0 failed**.
 
 ### Version 4: intensity threshold, storm classes, dating and calibrated tests
 
-Of the scripts below, only `threshold.py` reads the archive; the others read the
-per-storm flags it writes.
+Of the scripts below, only `threshold.py` and `provenance.py` read the archive; the
+others read the per-storm flags that `threshold.py` writes.
 
 ```
 python src/threshold.py   ibtracs.WP.list.v04r01.csv par_clipped.csv data/
+python src/provenance.py  ibtracs.WP.list.v04r01.csv par_clipped.csv data/
 python src/decompose.py   data/storm_flags.csv data/
 python src/dating.py      data/storm_flags.csv data/
 python src/calibrate.py   data/storm_flags.csv data/
@@ -88,6 +89,7 @@ for version 4:
 | script | what it does | time |
 |---|---|---|
 | `threshold.py` | per-storm flags; 10,000 specifications over requirement, threshold, counting rule and start year | 27 s |
+| `provenance.py` | sources of the ungraded storms; JTWC tracks without wind; the grid and decomposition with JTWC depression tracks counted as graded (version 4.1) | 13 s |
 | `decompose.py` | splits each trend by storm class; tropical-storm coverage by era; CMA wind sensitivity | 2 s |
 | `dating.py` | step and smooth-trend models for coverage shares, class counts and single-agency counts | 22 s |
 | `calibrate.py` | test size under AR(1) and fitted AR(p) and ARMA(1,1) noise; power by window length; calibrated p-values | 25 s |
@@ -101,7 +103,7 @@ for version 4:
 The three figure scripts were timed on a slower machine, on which `curve_test.py`
 took 12.5 min.
 
-`check_v4.py` works like `analysis.py`. A clean run is **382 checks, 0 failed**.
+`check_v4.py` works like `analysis.py`. A clean run is **405 checks, 0 failed**.
 Deterministic values are checked to the rounding they were reported at. Simulated
 values (test size, power, calibrated p-values, the curve-level test) are checked
 with Monte Carlo tolerances, so the suite also passes where numpy's random streams
@@ -137,8 +139,8 @@ needs is committed in `data/`.
 
 ```
 src/     version 3: clip_par, multiverse, coverage, map_domain, analysis, validate
-         version 4: classes, threshold, decompose, dating, calibrate, curve_test,
-                    end_year, check_v4, pagasa, check_pagasa,
+         version 4: classes, threshold, provenance, decompose, dating, calibrate,
+                    curve_test, end_year, check_v4, pagasa, check_pagasa,
                     fig_curves, fig_classes, fig_design
 data/    multiverse.csv, coverage.csv, coastline_wnp.npz, README.md
          version 4 outputs, listed in data/README.md

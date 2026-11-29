@@ -1,0 +1,86 @@
+domain,SID,SEASON,JMA,JTWC,CMA,HKO,TD9636,DS824,TD9635,source,USA_STATUS,CMA_CAT
+WNP basin,1951202N12104,1951,0,0,0,0,1,0,0,legacy collections only,,
+WNP basin,1951277N11113,1951,0,0,0,0,1,0,0,legacy collections only,,
+WNP basin,1951292N16114,1951,0,0,0,0,1,0,0,legacy collections only,,
+WNP basin,1952125N07137,1952,0,0,0,0,1,0,0,legacy collections only,,
+WNP basin,1952344N06110,1952,0,0,0,0,1,0,0,legacy collections only,,
+WNP basin,1953265N15112,1953,0,0,0,0,1,0,0,legacy collections only,,
+WNP basin,1953336N12116,1953,0,0,0,0,1,0,0,legacy collections only,,
+WNP basin,1956317N10108,1956,0,0,0,0,1,0,0,legacy collections only,,
+WNP basin,1958182N08113,1958,0,0,0,0,1,0,0,legacy collections only,,
+WNP basin,1958263N23179,1958,0,0,0,0,1,0,0,legacy collections only,,
+WNP basin,1958291N11103,1958,0,0,0,0,1,0,0,legacy collections only,,
+WNP basin,1958323N06108,1958,0,0,0,0,1,0,0,legacy collections only,,
+WNP basin,1959266N13108,1959,0,0,0,0,1,0,0,legacy collections only,,
+WNP basin,1960314N07109,1960,0,0,0,0,1,0,0,legacy collections only,,
+WNP basin,1961127N06107,1961,0,0,0,0,1,0,0,legacy collections only,,
+WNP basin,1961178N25133,1961,0,0,1,0,0,0,0,CMA track without wind,,0
+WNP basin,1961304N16150,1961,0,1,0,0,0,1,0,JTWC track without wind,,
+WNP basin,1961310N16153,1961,0,1,0,0,0,1,0,JTWC track without wind,,
+WNP basin,1962329N07104,1962,0,1,0,0,1,1,0,JTWC track without wind,,
+WNP basin,1963084N04149,1963,0,1,0,0,0,1,0,JTWC track without wind,TD,
+WNP basin,1963238N12148,1963,0,1,0,0,0,1,0,JTWC track without wind,TD,
+WNP basin,1963282N07108,1963,0,0,0,0,1,0,0,legacy collections only,,
+WNP basin,1963308N09103,1963,0,0,0,0,1,0,0,legacy collections only,,
+WNP basin,1964240N15111,1964,0,0,0,0,1,0,0,legacy collections only,,
+WNP basin,1964252N11117,1964,0,0,0,0,1,0,0,legacy collections only,,
+WNP basin,1964286N10112,1964,0,0,0,0,1,0,0,legacy collections only,,
+WNP basin,1965238N14114,1965,0,1,0,0,1,1,0,JTWC track without wind,TD,
+WNP basin,1965238N20159,1965,0,1,0,0,0,1,0,JTWC track without wind,TD,
+WNP basin,1965239N17111,1965,0,0,0,0,1,0,0,legacy collections only,,
+WNP basin,1965256N14119,1965,0,1,0,0,0,1,0,JTWC track without wind,TD,
+WNP basin,1965258N12107,1965,0,0,0,0,1,0,0,legacy collections only,,
+WNP basin,1965276N11111,1965,0,0,0,0,1,0,0,legacy collections only,,
+WNP basin,1965281N06165,1965,0,1,0,0,0,1,0,JTWC track without wind,TD,
+WNP basin,1965302N10102,1965,0,0,0,0,1,0,0,legacy collections only,,
+WNP basin,1966254N15149,1966,0,0,0,0,0,1,0,legacy collections only,,
+WNP basin,1966265N12111,1966,0,1,0,0,0,1,0,JTWC track without wind,TD,
+WNP basin,1966282N12132,1966,0,1,0,0,0,1,0,JTWC track without wind,TD,
+WNP basin,1968154N08146,1968,0,1,0,0,0,1,0,JTWC track without wind,TD,
+WNP basin,1968220N20175,1968,0,1,0,0,0,1,0,JTWC track without wind,TD,
+WNP basin,1969273N15119,1969,0,1,0,0,0,1,0,JTWC track without wind,TD,
+WNP basin,1970247N10151,1970,0,1,0,0,0,1,0,JTWC track without wind,TD,
+WNP basin,1979269N19133,1979,0,0,0,0,1,0,0,legacy collections only,,
+WNP basin,1983227N15142,1983,0,0,0,0,1,0,0,legacy collections only,,
+PAR,1951329N11149,1951,0,0,1,0,0,0,0,CMA track without wind,,0
+PAR,1952125N07137,1952,0,0,0,0,1,0,0,legacy collections only,,
+PAR,1952221N23125,1952,0,0,1,0,0,0,0,CMA track without wind,,0
+PAR,1952230N19120,1952,0,0,1,0,0,0,0,CMA track without wind,,0
+PAR,1953204N20121,1953,0,0,1,0,0,0,0,CMA track without wind,,0
+PAR,1953221N18118,1953,0,0,0,0,1,0,0,legacy collections only,,
+PAR,1953336N12116,1953,0,0,0,0,1,0,0,legacy collections only,,
+PAR,1954278N15118,1954,0,0,1,0,0,0,0,CMA track without wind,,0
+PAR,1955244N24120,1955,0,0,1,0,0,0,0,CMA track without wind,,0
+PAR,1956180N18119,1956,0,0,1,0,0,0,0,CMA track without wind,,0
+PAR,1956204N17117,1956,0,0,1,0,0,0,0,CMA track without wind,,0
+PAR,1956238N14117,1956,0,0,1,0,0,0,0,CMA track without wind,,0
+PAR,1958216N15118,1958,0,0,1,0,0,0,0,CMA track without wind,,0
+PAR,1958235N15114,1958,0,0,1,0,0,0,0,CMA track without wind,,0
+PAR,1959226N16140,1959,0,0,1,0,0,0,0,CMA track without wind,,0
+PAR,1959261N11143,1959,0,0,1,0,0,0,0,CMA track without wind,,0
+PAR,1960175N13115,1960,0,0,1,0,0,0,0,CMA track without wind,,0
+PAR,1960313N10119,1960,0,0,1,0,0,0,0,CMA track without wind,,0
+PAR,1962248N08143,1962,0,1,0,0,0,1,0,JTWC track without wind,TD,
+PAR,1963208N11118,1963,0,0,1,0,0,0,0,CMA track without wind,,0
+PAR,1963232N14118,1963,0,0,1,0,0,0,0,CMA track without wind,,0
+PAR,1963237N16119,1963,0,0,1,0,0,0,0,CMA track without wind,,0
+PAR,1963264N17120,1963,0,0,1,0,1,0,0,CMA track without wind,,0
+PAR,1963274N15115,1963,0,0,1,0,0,0,0,CMA track without wind,,0
+PAR,1963291N12156,1963,0,0,1,0,0,0,0,CMA track without wind,,0
+PAR,1964252N11117,1964,0,0,0,0,1,0,0,legacy collections only,,
+PAR,1965024N15137,1965,0,0,1,0,0,0,0,CMA track without wind,,0
+PAR,1965256N14119,1965,0,1,0,0,0,1,0,JTWC track without wind,TD,
+PAR,1966282N12132,1966,0,1,0,0,0,1,0,JTWC track without wind,TD,
+PAR,1966294N09115,1966,0,0,1,0,0,0,0,CMA track without wind,,0
+PAR,1966313N18120,1966,0,0,1,0,0,0,0,CMA track without wind,,0
+PAR,1967220N17119,1967,0,0,1,0,0,0,0,CMA track without wind,,0
+PAR,1967233N09145,1967,0,0,1,0,0,0,0,CMA track without wind,,0
+PAR,1967235N13130,1967,0,0,1,0,0,0,0,CMA track without wind,,0
+PAR,1969273N15119,1969,0,1,0,0,0,1,0,JTWC track without wind,TD,
+PAR,1970203N19147,1970,0,0,1,0,0,0,0,CMA track without wind,,0
+PAR,1970324N05143,1970,0,0,0,0,1,0,0,legacy collections only,,
+PAR,1971242N09135,1971,0,0,0,0,1,0,0,legacy collections only,,
+PAR,1975248N15118,1975,0,0,1,0,0,0,0,CMA track without wind,,0
+PAR,1979269N19133,1979,0,0,0,0,1,0,0,legacy collections only,,
+PAR,1984159N12116,1984,0,0,0,0,1,0,0,legacy collections only,,
+PAR,1985237N21130,1985,0,0,0,0,1,0,0,legacy collections only,,

@@ -66,12 +66,24 @@ tropical storm or stronger (JMA grade 3-5 or 9, `USA_SSHS` >= 0, `CMA_CAT` 2-6,
 | `calibrated_p.csv` | two-sided p-values of observed slopes under the fitted noise models |
 | `curve_test.csv` | observed significant declines per family against 2,000 no-trend archives, block lengths 5, 10, 15 |
 | `end_year.csv` | share of windows with a significant decline, and the slope from 1951, for end years 2005-2023 |
+| `ungraded_sources.csv` | one row per ungraded main-track storm, 1951-2023, both domains: which of the four agencies and of the legacy collections TD9636, DS824 and TD9635 carry it inside the domain (version 4.1) |
+| `jtwc_without_wind.csv` | basin main-track storms by season, 1945-2023: with a JTWC track, with a JTWC track but no JTWC wind (and how many of those are labelled TD), and graded by JTWC but never a tropical storm in its record |
+| `grid_jtwc_status.csv` | the six requirements of `grid_threshold.csv` refitted with every JTWC track labelled TD counted as graded by JTWC, 7,200 rows |
+| `decomposition_jtwc_status.csv` | the 1951-2023 class decomposition under the same rule |
 
 Storm classes in `class_counts.csv`: `ts_or_stronger`, `depression_only`,
 `below_depression` (a positive wind but no depression category from any agency)
 and `no_intensity` partition `total`; `jma_graded`, `jtwc_not_jma`, `cma_hko_only`
 and `hko_only` split it by which agencies graded the storm; `ts_all3`, `ts_some3`
 and `ts_hko_only` split `ts_or_stronger` by agreement among JMA, JTWC and CMA.
+
+A storm is graded by an agency if that agency assigns it, at a fix inside the
+domain, a positive wind or, for JMA, a grade of 2 to 5 or 9. The ungraded class
+(`no_intensity`) is therefore not empty of tracks: in the basin, 27 of its 43
+storms from 1951 are carried only by the legacy collections, and 15 have a JTWC
+track without a wind. Before 1971 JTWC assigns a wind only to storms that reach
+tropical-storm strength in its record; `provenance.py` documents this and tests
+what changes if its depression tracks are counted as graded (one verdict of 7,200).
 
 ## What is not here, and why
 
