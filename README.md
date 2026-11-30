@@ -79,6 +79,7 @@ python src/end_year.py    data/storm_flags.csv data/
 python src/check_v4.py    data/
 python src/fig_curves.py  data/grid_threshold.csv figures/
 python src/fig_classes.py data/class_counts.csv figures/
+python src/fig_power.py   data/storm_flags.csv data/power.csv data/modes_trends.csv figures/
 python src/fig_design.py  figures/
 ```
 
@@ -100,6 +101,7 @@ for version 4:
 | `check_v4.py` | checks every reported version 4 value | 4 s |
 | `fig_curves.py` | Fig 2, fitted slope against start year | 5 s |
 | `fig_classes.py` | Fig 3, annual counts by storm class with the dated steps | 13 s |
+| `fig_power.py` | Fig 4, the fitted change against the change detected with 80% power (version 4.2) | 2 s |
 | `fig_design.py` | Online Resource 1, Fig S1, the enumeration | 2 s |
 
 The three figure scripts were timed on a slower machine, on which `curve_test.py`
@@ -143,11 +145,11 @@ needs and the two climate indices are committed in `data/`.
 src/     version 3: clip_par, multiverse, coverage, map_domain, analysis, validate
          version 4: classes, threshold, provenance, decompose, dating, calibrate, modes,
                     curve_test, end_year, check_v4, pagasa, check_pagasa,
-                    fig_curves, fig_classes, fig_design
+                    fig_curves, fig_classes, fig_power, fig_design
 data/    multiverse.csv, coverage.csv, coastline_wnp.npz, README.md
          version 4 outputs, listed in data/README.md
          indices/: NOAA's monthly ERSSTv5 Nino and PDO series (version 4.2)
-figures/ Fig1_domain.pdf, Fig2_curves.pdf, Fig3_classes.pdf, ESM_FigS1_design.pdf
+figures/ Fig1_domain.pdf, Fig2_curves.pdf, Fig3_classes.pdf, Fig4_detectability.pdf, ESM_FigS1_design.pdf
 ```
 
 `data/README.md` documents the columns, the PAR hexagon, and two column-name

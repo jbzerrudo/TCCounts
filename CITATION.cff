@@ -15,7 +15,8 @@ abstract: >-
   own record of storms entering the PAR. Version 4.1 documents the sources of
   the storms that no agency grades and tests the JTWC tracks without a wind.
   Version 4.2 adjusts the tropical-storm count for ENSO and the Pacific
-  Decadal Oscillation and tests the adjusted count.
+  Decadal Oscillation, tests the adjusted count, and plots the fitted change
+  against the change the test detects with 80% power.
   Automated checks reproduce every reported value.
 authors:
   - family-names: Zerrudo
