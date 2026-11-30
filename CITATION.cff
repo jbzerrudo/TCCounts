@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-version: 4.1.0
+version: 4.2.0
 message: "If you use this software or the derived data, please cite it as below."
 title: "TCCounts: enumerating the specification space of western North Pacific and Philippine Area of Responsibility tropical cyclone count trends"
 abstract: >-
@@ -14,6 +14,8 @@ abstract: >-
   the specification curve as a whole, and compares the archive with PAGASA's
   own record of storms entering the PAR. Version 4.1 documents the sources of
   the storms that no agency grades and tests the JTWC tracks without a wind.
+  Version 4.2 adjusts the tropical-storm count for ENSO and the Pacific
+  Decadal Oscillation and tests the adjusted count.
   Automated checks reproduce every reported value.
 authors:
   - family-names: Zerrudo

@@ -73,6 +73,7 @@ python src/provenance.py  ibtracs.WP.list.v04r01.csv par_clipped.csv data/
 python src/decompose.py   data/storm_flags.csv data/
 python src/dating.py      data/storm_flags.csv data/
 python src/calibrate.py   data/storm_flags.csv data/
+python src/modes.py       data/storm_flags.csv data/indices data/
 python src/curve_test.py  data/storm_flags.csv data/
 python src/end_year.py    data/storm_flags.csv data/
 python src/check_v4.py    data/
@@ -93,6 +94,7 @@ for version 4:
 | `decompose.py` | splits each trend by storm class; tropical-storm coverage by era; CMA wind sensitivity | 2 s |
 | `dating.py` | step and smooth-trend models for coverage shares, class counts and single-agency counts | 22 s |
 | `calibrate.py` | test size under AR(1) and fitted AR(p) and ARMA(1,1) noise; power by window length; calibrated p-values | 25 s |
+| `modes.py` | the tropical-storm count adjusted for ENSO and the PDO, tested and calibrated as above (version 4.2) | 4 s |
 | `curve_test.py` | 2,000 block-bootstrap archives with no trend, run through every specification | 6 min |
 | `end_year.py` | verdicts for end years 2005 to 2023 | 2 s |
 | `check_v4.py` | checks every reported version 4 value | 4 s |
@@ -103,7 +105,7 @@ for version 4:
 The three figure scripts were timed on a slower machine, on which `curve_test.py`
 took 12.5 min.
 
-`check_v4.py` works like `analysis.py`. A clean run is **405 checks, 0 failed**.
+`check_v4.py` works like `analysis.py`. A clean run is **429 checks, 0 failed**.
 Deterministic values are checked to the rounding they were reported at. Simulated
 values (test size, power, calibrated p-values, the curve-level test) are checked
 with Monte Carlo tolerances, so the suite also passes where numpy's random streams
@@ -133,17 +135,18 @@ manuscript; the committed `figures/Fig3_classes.pdf` is drawn from IBTrACS alone
 `numpy`, `pandas`, `scipy` and `matplotlib`; `statsmodels` for `calibrate.py`
 and for the two PAGASA scripts, which use it; `openpyxl` for the two PAGASA
 scripts, which read a spreadsheet. No network access at run time: the shoreline the map
-needs is committed in `data/`.
+needs and the two climate indices are committed in `data/`.
 
 ## Layout
 
 ```
 src/     version 3: clip_par, multiverse, coverage, map_domain, analysis, validate
-         version 4: classes, threshold, provenance, decompose, dating, calibrate,
+         version 4: classes, threshold, provenance, decompose, dating, calibrate, modes,
                     curve_test, end_year, check_v4, pagasa, check_pagasa,
                     fig_curves, fig_classes, fig_design
 data/    multiverse.csv, coverage.csv, coastline_wnp.npz, README.md
          version 4 outputs, listed in data/README.md
+         indices/: NOAA's monthly ERSSTv5 Nino and PDO series (version 4.2)
 figures/ Fig1_domain.pdf, Fig2_curves.pdf, Fig3_classes.pdf, ESM_FigS1_design.pdf
 ```
 

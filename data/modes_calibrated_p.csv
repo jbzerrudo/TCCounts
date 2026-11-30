@@ -1,0 +1,13 @@
+domain,series,start,slope,test_verdict,model,model_role,params,boundary,p_two_sided
+WNP basin,"TS or stronger, adjusted",1951,-0.04836770283122443,0,AR(0),AIC,ar= ma=,False,0.06435
+WNP basin,"TS or stronger, adjusted",1951,-0.04836770283122443,0,"ARMA(1,1)","ARMA(1,1)",ar=0.727 ma=-0.608,False,0.1728
+WNP basin,"TS or stronger, adjusted",1961,-0.09694275945685805,-,AR(0),AIC,ar= ma=,False,0.0033
+WNP basin,"TS or stronger, adjusted",1961,-0.09694275945685805,-,"ARMA(1,1)","ARMA(1,1)",ar=0.727 ma=-0.608,False,0.0281
+WNP basin,"TS or stronger, adjusted",1977,-0.045411591302063965,0,AR(0),AIC,ar= ma=,False,0.36995
+WNP basin,"TS or stronger, adjusted",1977,-0.045411591302063965,0,"ARMA(1,1)","ARMA(1,1)",ar=0.727 ma=-0.608,False,0.499
+PAR,"TS or stronger, adjusted",1951,-0.03255556308296952,0,AR(0),AIC,ar= ma=,False,0.06525
+PAR,"TS or stronger, adjusted",1951,-0.03255556308296952,0,"ARMA(1,1)","ARMA(1,1)",ar=-0.884 ma=1.000,True,
+PAR,"TS or stronger, adjusted",1961,-0.03672133568854652,0,AR(0),AIC,ar= ma=,False,0.0956
+PAR,"TS or stronger, adjusted",1961,-0.03672133568854652,0,"ARMA(1,1)","ARMA(1,1)",ar=-0.884 ma=1.000,True,
+PAR,"TS or stronger, adjusted",1977,-0.02110320961990112,0,AR(0),AIC,ar= ma=,False,0.5407
+PAR,"TS or stronger, adjusted",1977,-0.02110320961990112,0,"ARMA(1,1)","ARMA(1,1)",ar=-0.884 ma=1.000,True,
