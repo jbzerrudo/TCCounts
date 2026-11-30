@@ -71,9 +71,9 @@ tropical storm or stronger (JMA grade 3-5 or 9, `USA_SSHS` >= 0, `CMA_CAT` 2-6,
 | `grid_jtwc_status.csv` | the six requirements of `grid_threshold.csv` refitted with every JTWC track labelled TD counted as graded by JTWC, 7,200 rows |
 | `decomposition_jtwc_status.csv` | the 1951-2023 class decomposition under the same rule |
 | `modes_indices.csv` | June-November means of the Nino-3.4 SST anomaly and the PDO index, 1951-2023, from the files in `indices/` (version 4.2) |
-| `modes_regression.csv` | the tropical-storm count regressed on the year, with and without the two indices: coefficients, standard errors, p-values, and the share of the detrended variance the indices explain |
+| `modes_regression.csv` | the tropical-storm count regressed on the year, with and without the two indices: coefficients, standard errors, p-values, the share of the detrended variance the indices explain, and the 1951-2023 trend of each index with its contribution to the change in slope |
 | `modes_trends.csv` | slope, no-trend band and verdict of the tropical-storm count and of the count adjusted for the two indices, every start year 1951-2000 |
-| `modes_calibrated_p.csv` | calibrated two-sided p-values of the adjusted count, windows from 1951, 1961, 1977 (blank for an ARMA fit at the invertibility boundary) |
+| `modes_calibrated_p.csv` | calibrated two-sided p-values of the year coefficient of the regression with the two indices, refitted in windows from 1951, 1961, 1977, with the index coefficients re-estimated in every simulated series (blank for an ARMA fit at the invertibility boundary) |
 
 Storm classes in `class_counts.csv`: `ts_or_stronger`, `depression_only`,
 `below_depression` (a positive wind but no depression category from any agency)
@@ -95,7 +95,8 @@ The two index files in `indices/` are NOAA's monthly ERSSTv5 series as published
 indices with anomalies from 1991-2020) and `ersst.v5.pdo.dat` from NCEI
 (<https://www.ncei.noaa.gov/pub/data/cmb/ersst/v5/index/ersst.v5.pdo.dat>). They were
 saved from those pages and converted to text, so their spacing differs from the
-originals; `modes.py` reads values only. NOAA updates both files monthly and can
+originals; `modes.py` reads values only. As served that day, the CPC file ended in
+June 2026 and the PDO file in October 2026; only 1951-2023 is used. NOAA updates both files monthly and can
 revise past values, so a fresh download may change the last digits of the results.
 
 ## What is not here, and why

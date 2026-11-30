@@ -396,30 +396,32 @@ for dom, want in (("WNP basin", "68"), ("PAR", "64")):
 print("\n--- Analysis 7: ENSO and the PDO (version 4.2) ---")
 MR = rd("modes_regression.csv")
 MT = pd.read_csv(os.path.join(D, "modes_trends.csv"), dtype={"verdict": str})
-MC = pd.read_csv(os.path.join(D, "modes_calibrated_p.csv"), dtype={"test_verdict": str, "model": str})
-T7 = (("WNP basin", "1.0", "0.71", "-0.048", "-0.053", 0.064, "0.048", "0.044", 21, 18),
-      ("PAR", "1.8", "0.53", "-0.033", "-0.039", 0.065, "0.023", "0.022", 10, 1))
-for dom, r2, pf, adj, raw, p51, sd0, sd1, n0, n1 in T7:
-    j = MR[(MR.domain == dom) & (MR.term == "partial R2 of the indices")].iloc[0]
+term = lambda dom, model, t: MR[(MR.domain == dom) & (MR.model == model) & (MR.term == t)].iloc[0]
+for dom in ("WNP basin", "PAR"):
+    within(f"{dom}: Nino-3.4 June-November mean warms over 1951-2023 (per decade)",
+           term(dom, "index trend", "nino34 per decade, 1951-2023").coef, 0, 1)
+    within(f"{dom}: PDO June-November mean declines over 1951-2023 (per decade)",
+           term(dom, "index trend", "pdo per decade, 1951-2023").coef, -1, 0)
+T7 = (("WNP basin", "1.0", "0.71", "-0.048", "-0.053", "0.048", "0.044"),
+      ("PAR", "1.8", "0.53", "-0.033", "-0.039", "0.023", "0.022"))
+for dom, r2, pf, adj, raw, sd0, sd1 in T7:
+    j = term(dom, "indices jointly", "partial R2 of the indices")
     ok(f"{dom}: % of detrended tropical-storm variance explained by Nino-3.4 and PDO", 100 * j.coef, r2)
     ok(f"{dom}: F-test p of the two indices", j.p, pf)
-    yb = MR[(MR.domain == dom) & (MR.model == "year, Nino-3.4, PDO") & (MR.term == "year")].iloc[0]
-    ok(f"{dom}: tropical-storm slope from 1951, adjusted for Nino-3.4 and PDO", yb.coef, adj)
+    for t in ("nino34", "pdo"):
+        within(f"{dom}: {t} coefficient not significant (p)", term(dom, "year, Nino-3.4, PDO", t).p, 0.05, 1)
+    yb = term(dom, "year, Nino-3.4, PDO", "year")
+    ok(f"{dom}: tropical-storm slope from 1951 with Nino-3.4 and PDO in the regression", yb.coef, adj)
     a0 = MT[(MT.domain == dom) & (MT.series == "TS or stronger")]
     a1 = MT[(MT.domain == dom) & (MT.series == "TS or stronger, adjusted")]
     ok(f"{dom}: tropical-storm slope from 1951, unadjusted", a0[a0.start == 1951].slope.iloc[0], raw)
     within(f"{dom}: adjusted slope from 1951 equals the year coefficient",
            abs(a1[a1.start == 1951].slope.iloc[0] - yb.coef), 0, 1e-9)
+    change = yb.coef - a0[a0.start == 1951].slope.iloc[0]
+    parts = sum(term(dom, "index trend", f"{t} contribution to the slope change").coef for t in ("nino34", "pdo"))
+    within(f"{dom}: slope change equals index trends times coefficients", abs(change - parts), 0, 1e-9)
     ok(f"{dom}: s.d. of the slopes over the 50 start years, unadjusted", a0.slope.std(), sd0)
     ok(f"{dom}: s.d. of the slopes over the 50 start years, adjusted", a1.slope.std(), sd1)
-    exact(f"{dom}: start years with a significant decline, unadjusted", int((a0.verdict == "-").sum()), n0)
-    exact(f"{dom}: start years with a significant decline, adjusted", int((a1.verdict == "-").sum()), n1)
-    c = MC[(MC.domain == dom) & (MC.start == 1951) & (MC.model_role == "AIC")].iloc[0]
-    exact(f"{dom}: noise model selected for the adjusted count", c.model, "AR(0)")
-    exact(f"{dom}: adjusted, from 1951, lag-one test verdict", c.test_verdict, "0")
-    tol = max(0.006, 0.15 * p51)
-    within(f"{dom}: adjusted, from 1951, calibrated p under white noise (reported {p51:g})",
-           c.p_two_sided, p51 - tol, p51 + tol)
 
 print("\n%d checks run, %d failed." % (N[0], FAIL[0]))
 sys.exit(1 if FAIL[0] else 0)

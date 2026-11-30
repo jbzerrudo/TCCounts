@@ -10,12 +10,19 @@ Oscillation (PDO) index, both computed by NOAA from ERSSTv5:
 
     count = a + b*year + c*N34 + d*PDO + e
 
-The adjusted count, count - c*N34 - d*PDO, keeps the fitted trend: its least
-squares slope over 1951-2023 equals b. It is tested like the counts themselves,
-with multiverse.fit for every start year from 1951 to 2000, and with two-sided
-p-values calibrated under the noise models of calibrate.py (fitted to the
-detrended 1951-2023 adjusted series, same seeds and replicates) for windows
-starting in 1951, 1961 and 1977.
+The adjusted count, count - c*N34 - d*PDO with c and d estimated over 1951-2023
+and held fixed for later start years, has a 1951-2023 least-squares slope equal
+to b. It is tested like the counts themselves with multiverse.fit for every
+start year from 1951 to 2000. Because the indices trend over 1951-2023 (the
+Nino-3.4 anomaly is taken against a fixed 1991-2020 base), the difference
+between b and the slope of the count is the trend of each index times its
+coefficient; data/modes_regression.csv records those trends.
+
+For windows starting in 1951, 1961 and 1977 the year coefficient of the same
+regression, refitted within the window, gets a two-sided p-value calibrated as
+in calibrate.py (noise models fitted to the 1951-2023 regression residuals, same
+seeds and replicates), with the index coefficients re-estimated in every
+simulated series, so their uncertainty is part of the null distribution.
 
 Inputs
     data/storm_flags.csv                     from threshold.py
@@ -31,7 +38,8 @@ Outputs
     data/modes_regression.csv   coefficients, standard errors and p-values, with and without the indices
     data/modes_trends.csv       slope, no-trend band and verdict of the count and of the adjusted
                                 count, every start year 1951-2000
-    data/modes_calibrated_p.csv calibrated two-sided p-values of the adjusted count
+    data/modes_calibrated_p.csv calibrated two-sided p-values of the year coefficient, index
+                                coefficients re-estimated in every simulated series
 
 Usage
     python src/modes.py data/storm_flags.csv data/indices data/
@@ -106,6 +114,12 @@ def main():
                 reg.append(dict(domain=dom, model=lab, term=term, coef=m.params[term], se=m.bse[term],
                                 p=m.pvalues[term], r2=m.rsquared, n=int(m.nobs)))
         partial = (m0.ssr - m1.ssr) / m0.ssr
+        for name, idx in (("nino34", n34), ("pdo", pd_)):
+            tr = np.polyfit(yr, idx.values, 1)[0]
+            reg.append(dict(domain=dom, model="index trend", term=f"{name} per decade, 1951-2023", coef=10 * tr,
+                            se=np.nan, p=np.nan, r2=np.nan, n=len(yr)))
+            reg.append(dict(domain=dom, model="index trend", term=f"{name} contribution to the slope change",
+                            coef=-m1.params[name] * tr, se=np.nan, p=np.nan, r2=np.nan, n=len(yr)))
         f_test = m1.compare_f_test(m0)
         reg.append(dict(domain=dom, model="indices jointly", term="partial R2 of the indices", coef=partial,
                         se=np.nan, p=f_test[1], r2=m1.rsquared, n=int(m1.nobs)))
@@ -119,18 +133,21 @@ def main():
             for y0 in range(1951, 2001):
                 sl, lo, hi, vd = fit(s.loc[y0:Y1])
                 trends.append(dict(domain=dom, series=name, start=y0, slope=sl, lo=lo, hi=hi, verdict=vd))
-        models = fitted_models(detrended(adj.to_numpy(float)))
+        models = fitted_models(m1.resid.to_numpy(float))
         for y0 in (1951, 1961, 1977):
-            vv = adj.loc[y0:Y1].to_numpy(float)
-            xx = np.arange(len(vv), dtype=float)
-            sl, band, vd = fit_many(vv[None, :], xx)
+            w = slice(y0 - Y0, None)
+            vv, tt = y.to_numpy(float)[w], yr[w]
+            X = np.column_stack([np.ones(len(vv)), n34.values[w], pd_.values[w]])
+            tr = tt - X @ np.linalg.lstsq(X, tt, rcond=None)[0]   # year with the index terms partialled out
+            b_obs = (vv @ tr) / (tr @ tr)                          # year coefficient refitted in the window
             for lab, (ar, ma, sig) in models.items():
                 # an ARMA fit at the invertibility boundary is not used, as in the article (Section 2.4)
                 boundary = bool(len(ma) and np.max(np.abs(ma)) > 0.99)
                 Z = arma_sim(ar, ma, sig, len(vv), R_P, np.random.default_rng(900 + y0))
-                p = float(np.mean(np.abs(fit_many(Z, xx)[0]) >= abs(sl[0])))
-                calp.append(dict(domain=dom, series="TS or stronger, adjusted", start=y0, slope=sl[0],
-                                 test_verdict={-1: "-", 0: "0", 1: "+"}[int(vd[0])],
+                b_sim = Z @ tr / (tr @ tr)                         # same regression on every simulated series
+                p = float(np.mean(np.abs(b_sim) >= abs(b_obs)))
+                calp.append(dict(domain=dom, series="TS or stronger, year coefficient with Nino-3.4 and PDO",
+                                 start=y0, slope=b_obs,
                                  model=lab.split(" ")[0] if "AIC" in lab else lab,
                                  model_role="AIC" if "AIC" in lab else "ARMA(1,1)",
                                  params="ar=" + ",".join(f"{c:.3f}" for c in ar) + " ma=" + ",".join(f"{c:.3f}" for c in ma),

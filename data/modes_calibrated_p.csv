@@ -1,13 +1,13 @@
-domain,series,start,slope,test_verdict,model,model_role,params,boundary,p_two_sided
-WNP basin,"TS or stronger, adjusted",1951,-0.04836770283122443,0,AR(0),AIC,ar= ma=,False,0.06435
-WNP basin,"TS or stronger, adjusted",1951,-0.04836770283122443,0,"ARMA(1,1)","ARMA(1,1)",ar=0.727 ma=-0.608,False,0.1728
-WNP basin,"TS or stronger, adjusted",1961,-0.09694275945685805,-,AR(0),AIC,ar= ma=,False,0.0033
-WNP basin,"TS or stronger, adjusted",1961,-0.09694275945685805,-,"ARMA(1,1)","ARMA(1,1)",ar=0.727 ma=-0.608,False,0.0281
-WNP basin,"TS or stronger, adjusted",1977,-0.045411591302063965,0,AR(0),AIC,ar= ma=,False,0.36995
-WNP basin,"TS or stronger, adjusted",1977,-0.045411591302063965,0,"ARMA(1,1)","ARMA(1,1)",ar=0.727 ma=-0.608,False,0.499
-PAR,"TS or stronger, adjusted",1951,-0.03255556308296952,0,AR(0),AIC,ar= ma=,False,0.06525
-PAR,"TS or stronger, adjusted",1951,-0.03255556308296952,0,"ARMA(1,1)","ARMA(1,1)",ar=-0.884 ma=1.000,True,
-PAR,"TS or stronger, adjusted",1961,-0.03672133568854652,0,AR(0),AIC,ar= ma=,False,0.0956
-PAR,"TS or stronger, adjusted",1961,-0.03672133568854652,0,"ARMA(1,1)","ARMA(1,1)",ar=-0.884 ma=1.000,True,
-PAR,"TS or stronger, adjusted",1977,-0.02110320961990112,0,AR(0),AIC,ar= ma=,False,0.5407
-PAR,"TS or stronger, adjusted",1977,-0.02110320961990112,0,"ARMA(1,1)","ARMA(1,1)",ar=-0.884 ma=1.000,True,
+domain,series,start,slope,model,model_role,params,boundary,p_two_sided
+WNP basin,"TS or stronger, year coefficient with Nino-3.4 and PDO",1951,-0.0483677028312478,AR(0),AIC,ar= ma=,False,0.0798
+WNP basin,"TS or stronger, year coefficient with Nino-3.4 and PDO",1951,-0.0483677028312478,"ARMA(1,1)","ARMA(1,1)",ar=0.727 ma=-0.608,False,0.1861
+WNP basin,"TS or stronger, year coefficient with Nino-3.4 and PDO",1961,-0.09918891744049187,AR(0),AIC,ar= ma=,False,0.00465
+WNP basin,"TS or stronger, year coefficient with Nino-3.4 and PDO",1961,-0.09918891744049187,"ARMA(1,1)","ARMA(1,1)",ar=0.727 ma=-0.608,False,0.0313
+WNP basin,"TS or stronger, year coefficient with Nino-3.4 and PDO",1977,-0.026350217845756255,AR(0),AIC,ar= ma=,False,0.6638
+WNP basin,"TS or stronger, year coefficient with Nino-3.4 and PDO",1977,-0.026350217845756255,"ARMA(1,1)","ARMA(1,1)",ar=0.727 ma=-0.608,False,0.72725
+PAR,"TS or stronger, year coefficient with Nino-3.4 and PDO",1951,-0.03255556308298302,AR(0),AIC,ar= ma=,False,0.0808
+PAR,"TS or stronger, year coefficient with Nino-3.4 and PDO",1951,-0.03255556308298302,"ARMA(1,1)","ARMA(1,1)",ar=-0.884 ma=1.000,True,
+PAR,"TS or stronger, year coefficient with Nino-3.4 and PDO",1961,-0.035718745033448566,AR(0),AIC,ar= ma=,False,0.12785
+PAR,"TS or stronger, year coefficient with Nino-3.4 and PDO",1961,-0.035718745033448566,"ARMA(1,1)","ARMA(1,1)",ar=-0.884 ma=1.000,True,
+PAR,"TS or stronger, year coefficient with Nino-3.4 and PDO",1977,-0.008387612400768624,AR(0),AIC,ar= ma=,False,0.8344
+PAR,"TS or stronger, year coefficient with Nino-3.4 and PDO",1977,-0.008387612400768624,"ARMA(1,1)","ARMA(1,1)",ar=-0.884 ma=1.000,True,
